@@ -14,23 +14,20 @@ export default async (req) => {
     return new Response(null, { status: 204, headers });
   }
 
-  // Recebe a temperatura enviada pelo ESP32 (POST)
   if (req.method === "POST") {
     try {
       const body = await req.json();
       const temp = body.t ?? body.temperatura ?? null;
+      const umid = body.h ?? body.umidade ?? null;
 
       const leitura = {
         t: typeof temp === "number" ? temp : parseFloat(temp),
+        h: typeof umid === "number" ? umid : parseFloat(umid),
         atualizadoEm: new Date().toISOString(),
       };
 
-      if (isNaN(leitura.t)) {
-        return new Response(
-          JSON.stringify({ erro: "Valor de temperatura inválido" }),
-          { status: 400, headers }
-        );
-      }
+      if (isNaN(leitura.t)) leitura.t = null;
+      if (isNaN(leitura.h)) leitura.h = null;
 
       await store.setJSON("ultima_leitura", leitura);
 
@@ -46,11 +43,10 @@ export default async (req) => {
     }
   }
 
-  // Entrega a última temperatura para o site (GET)
   if (req.method === "GET") {
     const leitura = await store.get("ultima_leitura", { type: "json" });
     return new Response(
-      JSON.stringify(leitura ?? { t: null, atualizadoEm: null }),
+      JSON.stringify(leitura ?? { t: null, h: null, atualizadoEm: null }),
       { status: 200, headers }
     );
   }
