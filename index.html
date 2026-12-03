@@ -11,7 +11,6 @@
   color-scheme: dark;
   --bg-gradient: linear-gradient(135deg, #050b08 0%, #0d1a14 100%);
   --surface: rgba(20, 38, 30, 0.6);
-  --surface-hover: rgba(28, 48, 38, 0.8);
   --ink: #f0fdf4;
   --muted: #94a3b8;
   --line: rgba(255, 255, 255, 0.08);
@@ -25,18 +24,15 @@
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-body: "Instrument Sans", system-ui, sans-serif;
 }
-
 :root[data-theme="light"] {
   color-scheme: light;
   --bg-gradient: linear-gradient(135deg, #f0f4f2 0%, #e2e8e4 100%);
   --surface: rgba(255, 255, 255, 0.75);
-  --surface-hover: rgba(255, 255, 255, 0.95);
   --ink: #0f172a;
   --muted: #64748b;
   --line: rgba(0, 0, 0, 0.08);
   --track: rgba(0, 0, 0, 0.05);
 }
-
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -46,9 +42,7 @@ body {
   font: 400 16px/1.5 var(--font-body);
   min-height: 100vh;
 }
-
 .wrap { max-width: 1080px; margin: 0 auto; padding: 30px 20px 60px; }
-
 header {
   display: flex;
   justify-content: space-between;
@@ -57,7 +51,6 @@ header {
   flex-wrap: wrap;
   margin-bottom: 24px;
 }
-
 h1 {
   font: 800 2.2rem/1.1 var(--font-display);
   margin: 0 0 6px;
@@ -65,9 +58,7 @@ h1 {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-
 .sub { color: var(--muted); font-size: 1rem; margin: 0; font-weight: 500; }
-
 .live {
   display: inline-flex;
   align-items: center;
@@ -80,17 +71,14 @@ h1 {
   font-size: 0.85rem;
   font-weight: 600;
 }
-
 @keyframes pulse-ok {
   0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
   70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
   100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
-
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--warn); }
 .dot.ok { background: var(--ok); animation: pulse-ok 2s infinite; }
 .dot.crit { background: var(--crit); }
-
 .banner {
   border: 1px solid var(--line);
   border-left-width: 6px;
@@ -100,19 +88,16 @@ h1 {
   padding: 14px 20px;
   font-weight: 600;
   margin-bottom: 24px;
-  transition: all 0.3s ease;
 }
 .b-ok { border-left-color: var(--ok); }
 .b-warn { border-left-color: var(--warn); }
 .b-crit { border-left-color: var(--crit); }
-
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   margin-bottom: 24px;
 }
-
 .panel {
   background: var(--surface);
   backdrop-filter: blur(16px);
@@ -120,21 +105,14 @@ h1 {
   border-radius: 20px;
   padding: 24px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
 }
-.panel:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px var(--accent-glow);
-}
-
 .panel-header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
 .panel h2 { font: 700 1.15rem/1.2 var(--font-body); margin: 0; }
 .panel-icon { width: 22px; height: 22px; color: var(--accent); }
 .panel-icon.blue { color: var(--accent-blue); }
 .hint { color: var(--muted); font-size: 0.85rem; margin: 0 0 12px 0; }
-
 .gauge {
   width: 100%;
   max-width: 310px;
@@ -144,7 +122,6 @@ h1 {
 }
 .gval { font: 800 46px var(--font-display); fill: var(--ink); }
 .gunit { font: 500 14px var(--font-body); fill: var(--muted); }
-
 .state {
   display: inline-flex;
   align-items: center;
@@ -159,7 +136,6 @@ h1 {
 .s-ok { color: var(--ok); background: rgba(16, 185, 129, 0.12); }
 .s-warn { color: var(--warn); background: rgba(245, 158, 11, 0.12); }
 .s-crit { color: var(--crit); background: rgba(239, 68, 68, 0.12); }
-
 .meta-row {
   display: flex;
   justify-content: space-around;
@@ -172,52 +148,14 @@ h1 {
 .meta-row b { display: block; font: 800 1.25rem var(--font-display); color: var(--accent); }
 .meta-row.blue b { color: var(--accent-blue); }
 .meta-row span { color: var(--muted); font-size: 0.8rem; }
-
-svg.spark {
-  width: 100%;
-  height: 75px;
-  margin-top: 10px;
-  display: block;
-}
-.spark polyline {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 3;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 4px var(--accent));
-}
-.spark.blue polyline {
-  stroke: var(--accent-blue);
-  filter: drop-shadow(0 0 4px var(--accent-blue));
-}
+svg.spark { width: 100%; height: 75px; margin-top: 10px; display: block; }
+.spark polyline { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.spark.blue polyline { stroke: var(--accent-blue); }
 .spark .band { fill: var(--ok); opacity: 0.1; }
-
-.alerts ul {
-  list-style: none;
-  margin: 12px 0 0;
-  padding: 0;
-  max-height: 200px;
-  overflow-y: auto;
-}
-.alerts li {
-  display: flex;
-  gap: 12px;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-  font-size: 0.9rem;
-}
+.alerts ul { list-style: none; margin: 12px 0 0; padding: 0; max-height: 200px; overflow-y: auto; }
+.alerts li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.9rem; }
 .alerts time { color: var(--muted); min-width: 56px; font-variant-numeric: tabular-nums; }
-.empty {
-  color: var(--muted);
-  font-size: 0.95rem;
-  margin: 16px 0 0;
-  text-align: center;
-  padding: 20px;
-  background: rgba(255, 255, 255, 0.02);
-  border-radius: 12px;
-}
-
+.empty { color: var(--muted); font-size: 0.95rem; margin: 16px 0 0; text-align: center; padding: 20px; background: rgba(255, 255, 255, 0.02); border-radius: 12px; }
 .tools { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: 16px; }
 button {
   font: 600 0.9rem var(--font-body);
@@ -227,28 +165,10 @@ button {
   border-radius: 10px;
   padding: 10px 18px;
   cursor: pointer;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-button:hover {
-  border-color: var(--accent);
-  background: rgba(16, 185, 129, 0.12);
-  transform: translateY(-2px);
-}
-
-.curio { position: relative; overflow: hidden; }
-.curio::before {
-  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
-  background: linear-gradient(to right, var(--accent), transparent);
 }
 .curio-text { font: 600 1.2rem/1.5 var(--font-display); margin: 0; max-width: 65ch; min-height: 4.5em; }
 .text-center { text-align: center; }
-
-@media (max-width: 820px) {
-  .grid-2 { grid-template-columns: 1fr; }
-}
+@media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -264,15 +184,12 @@ button:hover {
   <div class="banner b-warn" id="banner" role="status">Aguardando leitura dos sensores...</div>
 
   <section class="grid-2">
-    <!-- Cartão de Temperatura -->
     <div class="panel">
       <div class="panel-header">
-        <svg class="panel-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v10.55A4 4 0 1014 17V3a1 1 0 10-2 0z"></path></svg>
         <h2>Temperatura</h2>
       </div>
       <p class="hint">Faixa mesofílica ideal: 30 °C a 45 °C</p>
-      
-      <svg class="gauge" viewBox="0 0 300 175" role="img" aria-label="Medidor de temperatura">
+      <svg class="gauge" viewBox="0 0 300 175">
         <path d="M 30 150 A 120 120 0 0 1 270 150" fill="none" stroke="var(--track)" stroke-width="24" stroke-linecap="round"/>
         <path id="t-arc" d="M 30 150 A 120 120 0 0 1 270 150" fill="none" stroke="var(--ok)" stroke-width="24" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
         <text x="150" y="135" text-anchor="middle" class="gval" id="tv">--</text>
@@ -280,9 +197,7 @@ button:hover {
         <text x="25" y="172" text-anchor="middle" class="gunit">10°</text>
         <text x="275" y="172" text-anchor="middle" class="gunit">55°</text>
       </svg>
-
       <div class="text-center"><span class="state" id="tstate">Aguardando dados</span></div>
-
       <div class="meta-row">
         <div><b id="tmin">--</b><span>Mínima</span></div>
         <div><b id="tmax">--</b><span>Máxima</span></div>
@@ -290,86 +205,16 @@ button:hover {
       </div>
     </div>
 
-    <!-- Cartão de Umidade -->
     <div class="panel">
       <div class="panel-header">
-        <svg class="panel-icon blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"></path></svg>
         <h2>Umidade</h2>
       </div>
       <p class="hint">Faixa ideal: 40 % a 80 %</p>
-      
-      <svg class="gauge" viewBox="0 0 300 175" role="img" aria-label="Medidor de umidade">
+      <svg class="gauge" viewBox="0 0 300 175">
         <path d="M 30 150 A 120 120 0 0 1 270 150" fill="none" stroke="var(--track)" stroke-width="24" stroke-linecap="round"/>
         <path id="h-arc" d="M 30 150 A 120 120 0 0 1 270 150" fill="none" stroke="var(--accent-blue)" stroke-width="24" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
         <text x="150" y="135" text-anchor="middle" class="gval" id="hv">--</text>
         <text x="150" y="158" text-anchor="middle" class="gunit">%</text>
         <text x="25" y="172" text-anchor="middle" class="gunit">0%</text>
         <text x="275" y="172" text-anchor="middle" class="gunit">100%</text>
-      </svg>
-
-      <div class="text-center"><span class="state" id="hstate">Aguardando dados</span></div>
-
-      <div class="meta-row blue">
-        <div><b id="hmin">--</b><span>Mínima</span></div>
-        <div><b id="hmax">--</b><span>Máxima</span></div>
-        <div><b id="h-time">--:--</b><span>Último envio</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Gráficos de Histórico -->
-  <section class="grid-2">
-    <div class="panel">
-      <div class="panel-header">
-        <h2>Histórico de Temperatura</h2>
-      </div>
-      <p class="hint">Faixa verde = zona ideal (30 °C a 45 °C)</p>
-      <svg class="spark" id="tsp" viewBox="0 0 400 75" preserveAspectRatio="none"></svg>
-    </div>
-
-    <div class="panel">
-      <div class="panel-header">
-        <h2>Histórico de Umidade</h2>
-      </div>
-      <p class="hint">Faixa verde = zona ideal (40 % a 80 %)</p>
-      <svg class="spark blue" id="hsp" viewBox="0 0 400 75" preserveAspectRatio="none"></svg>
-    </div>
-  </section>
-
-  <!-- Alertas e Curiosidades -->
-  <section class="grid-2">
-    <div class="panel alerts">
-      <div class="panel-header">
-        <svg class="panel-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
-        <h2>Alertas do Sistema</h2>
-      </div>
-      <p class="hint">Eventos fora da faixa ideal</p>
-      <ul id="alerts"></ul>
-      <p class="empty" id="noalerts">Nenhum alerta registrado.</p>
-      <div class="tools">
-        <button id="theme">Alternar Tema</button>
-      </div>
-    </div>
-
-    <div class="panel curio">
-      <p class="curio-text" id="curio"></p>
-      <div class="tools">
-        <button id="another">Próxima informação</button>
-      </div>
-    </div>
-  </section>
-</div>
-
-<script>
-const ESP32_URL = '/.netlify/functions/dados';
-const INTERVALO_MS = 2500;
-const N = 40;
-
-const cfg = {
-  t: { min: 30, max: 45, lo: 10, hi: 55, dec: 1, unit: '°C', name: 'Temperatura' },
-  h: { min: 40, max: 80, lo: 0, hi: 100, dec: 1, unit: '%', name: 'Umidade' }
-};
-
-const hist = { t: [], h: [] };
-const stats = { tMin: null, tMax: null, hMin: null, hMax: null };
-let lastAlert = {};
+      </
