@@ -188,7 +188,8 @@ function logAlert(k, lv, v) {
   const li = document.createElement('li');
   const t = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   li.innerHTML = '<time>' + t + '</time><b class="s-' + lv + '">' + (lv === 'crit' ? 'Crítico:' : 'Atenção:') + '</b><span>' + cfg[k].name + ' em ' + fmt(v) + ' ' + cfg[k].unit + '</span>';
-  $('alerts').prepend(li);$('noalerts').style.display = 'none';
+  $('alerts').prepend(li);
+  $('noalerts').style.display = 'none';
 }
 
 function render(data) {
@@ -201,4 +202,76 @@ function render(data) {
     $('tv').textContent = fmt(t);
     const f = Math.min(1, Math.max(0, (t - cfg.t.lo) / (cfg.t.hi - cfg.t.lo))) * 100;
     $('t-arc').setAttribute('stroke-dasharray', f + ' 100');
-    $('t-arc').setAttribute('stroke', 'var(--' + tl + ')');$('tstate').className =
+    $('t-arc').setAttribute('stroke', 'var(--' + tl + ')');
+    $('tstate').className = 'state s-' + tl;
+    $('tstate').textContent = tl === 'ok' ? 'Temperatura ideal' : tl === 'warn' ? 'Fora da faixa ideal' : 'Temperatura crítica';
+    if (stats.tMin === null || t < stats.tMin) stats.tMin = t;
+    if (stats.tMax === null || t > stats.tMax) stats.tMax = t;
+    $('tmin').textContent = fmt(stats.tMin) + ' °C';
+    $('tmax').textContent = fmt(stats.tMax) + ' °C';
+    $('ttime').textContent = hora;
+    hist.t.push(t);
+    if (hist.t.length > 40) hist.t.shift();
+    drawSpark('tsp', hist.t, 't');
+    if (tl !== 'ok') logAlert('t', tl, t);
+  }
+
+  if (typeof data.h === 'number') {
+    const h = data.h;
+    hl = getLevel('h', h);
+    $('hv').textContent = fmt(h);
+    const f = Math.min(1, Math.max(0, (h - cfg.h.lo) / (cfg.h.hi - cfg.h.lo))) * 100;
+    $('h-arc').setAttribute('stroke-dasharray', f + ' 100');
+    $('h-arc').setAttribute('stroke', hl === 'ok' ? 'var(--blue)' : 'var(--' + hl + ')');
+    $('hstate').className = 'state s-' + hl;
+    $('hstate').textContent = hl === 'ok' ? 'Umidade ideal' : hl === 'warn' ? 'Fora da faixa ideal' : 'Umidade crítica';
+    if (stats.hMin === null || h < stats.hMin) stats.hMin = h;
+    if (stats.hMax === null || h > stats.hMax) stats.hMax = h;
+    $('hmin').textContent = fmt(stats.hMin) + ' %';
+    $('hmax').textContent = fmt(stats.hMax) + ' %';
+    $('htime').textContent = hora;
+    hist.h.push(h);
+    if (hist.h.length > 40) hist.h.shift();
+    drawSpark('hsp', hist.h, 'h');
+    if (hl !== 'ok') logAlert('h', hl, h);
+  }
+
+  const w = (tl === 'crit' || hl === 'crit') ? 'crit' : (tl === 'warn' || hl === 'warn') ? 'warn' : 'ok';
+  $('banner').className = 'banner b-' + w;
+  $('banner').textContent = w === 'ok' ? 'Sistema estável: temperatura e umidade dentro dos parâmetros esperados.' : 'Atenção: leitura fora da faixa ideal.';
+}
+
+const curios = [
+  'A digestão mesofílica (30 °C a 45 °C) oferece o melhor equilíbrio entre estabilidade biológica e velocidade na produção de biogás.',
+  'O monitoramento da umidade ajuda a acompanhar a estabilidade térmica e evitar o ressecamento da biomassa no biodigestor.',
+  '1 m³ de biogás equivale energeticamente a cerca de 0,45 kg de GLP e evita a emissão de ~12 kg de CO₂ equivalente.',
+  'Além do biogás combustível, o processo gera biofertilizante líquido rico em nutrientes prontos para uso agrícola.'
+];
+let ci = 0;
+function nextCurio() { $('curio').textContent = curios[ci++ % curios.length]; }
+$('another').onclick = nextCurio;
+$('theme').onclick = () => document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+
+async function atualizar() {
+  try {
+    const r = await fetch(URL_DADOS, { cache: 'no-store' });
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    $('conn').textContent = 'Ao vivo';
+    $('dot').className = 'dot ok';
+    render(d);
+  } catch (e) {
+    $('conn').textContent = 'Sem conexão';
+    $('dot').className = 'dot crit';
+  }
+}
+
+drawSpark('tsp', [], 't');
+drawSpark('hsp', [], 'h');
+nextCurio();
+setInterval(nextCurio, 12000);
+atualizar();
+setInterval(atualizar, 2500);
+</script>
+</body>
+</html>
